@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Acueducto Vereda Rincón Santo · Guamo, Tolima</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../static/css/style.css"/>
+</head>
+<body>
+ 
+<!-- ── LOADER ── -->
+<div id="pageLoader">
+  <div class="loader-bg"></div>
+  <div class="loader-content">
+    <div class="loader-drop-wrap">
+      <div class="loader-drop">
+        <div class="loader-drop-shine"></div>
+        <div class="loader-ripple r1"></div>
+        <div class="loader-ripple r2"></div>
+        <div class="loader-ripple r3"></div>
+      </div>
+    </div>
+    <div class="loader-logo">💧 AquaRincón</div>
+    <div class="loader-text">Acueducto Vereda Rincón Santo</div>
+    <div class="loader-bar-wrap">
+      <div class="loader-bar-track">
+        <div class="loader-bar-fill" id="loaderBarFill"></div>
+      </div>
+      <div class="loader-percent" id="loaderPercent">0%</div>
+    </div>
+  </div>
+</div>
+ 
+ 
+<canvas id="waterCanvas"></canvas>
+<div class="drop-container" id="dropContainer"></div>
+ 
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-logo">💧 AquaRincón</div>
+  <ul class="nav-links">
+    <li><a href="#modulos">Servicios</a></li>
+    <li><a href="#proyecto">Proyecto</a></li>
+    <li><a href="#objetivos">Objetivos</a></li>
+    <li><a href="#equipo">Equipo</a></li>
+    <li><a href="{{ url_for('ia_page') }}">IA</a></li>
+  </ul>
+  <a href="{{url_for('login')}}" class="nav-btn">Ingresar</a>
+</nav>
+
+<!-- ── HERO ── -->
+<div id="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Acueducto Vereda Rincón Santo · Guamo, Tolima</div>
+    <h1 class="hero-title">
+      Gestiona y paga tu servicio de agua de forma <br/>
+      <span>fácil, rápido y seguro</span>
+    </h1>
+    <p class="hero-sub">
+      Sistema digital de administración y facturación del Acueducto de la Vereda Rincón Santo. 
+      Gestión eficiente y transparente para toda la comunidad.
+    </p>
+    <div class="hero-ctas">
+      <a href="#modulos" class="btn-primary">Ver Servicios</a>
+      <a href="#proyecto" class="btn-outline">Conocer el Proyecto</a>
+    </div>
+  </div>
+
+  <div class="hero-drop-wrap">
+    <img src="{{ url_for('static', filename='imagenes/tanque.jpeg') }}"
+         alt="Acueducto Vereda Rincón Santo" 
+         class="hero-foto"/>
+  </div>
+</div>
+
+<!-- ── MÓDULOS ── -->
+<div class="modules-section" id="modulos">
+  <div class="modules-header reveal">
+    <div class="section-tag" style="display:inline-block">Servicios en Línea · Acceso Rápido</div>
+    <h2 class="section-title" style="text-align:center;margin-top:0.6rem">¿Qué necesitas <span>hoy?</span></h2>
+    <p style="text-align:center;color:var(--text-dim);font-size:1rem;max-width:520px;margin:0 auto;line-height:1.7;">
+      Accede a todos los servicios del acueducto desde un solo lugar, sin filas ni desplazamientos.
+    </p>
+  </div>
+  <div class="modules-grid">
+    <a href="{{ url_for('ia_page') }}" class="module-card paga reveal">
+      <div class="module-icon-wrap">IA</div>
+      <div class="module-name">Asistente IA</div>
+      <p class="module-desc">Consulta dudas sobre factura, pagos, PQRS y reportes de daños con la IA local GPT4All del acueducto.</p>
+      <div class="module-cta">Abrir IA →</div>
+    </a>
+    <a href="#" class="module-card factura reveal" style="transition-delay:0.09s">
+      <div class="module-icon-wrap">🧾</div>
+      <div class="module-name">Todo sobre mi Factura</div>
+      <p class="module-desc">Consulta tu historial de facturas, detalle de cobros, consumo registrado y estado de cuenta actualizado.</p>
+      <div class="module-cta">Ver factura →</div>
+    </a>
+    <a href="#" class="module-card acuerdos reveal" style="transition-delay:0.18s">
+      <div class="module-icon-wrap">🤝</div>
+      <div class="module-name">Acuerdos de Pago</div>
+      <p class="module-desc">¿Tienes deuda pendiente? Solicita un acuerdo de pago personalizado con la Junta Administradora del acueducto.</p>
+      <div class="module-cta">Solicitar →</div>
+    </a>
+    <a href="#" class="module-card cortes reveal" style="transition-delay:0.27s">
+      <div class="module-icon-wrap">🔧</div>
+      <div class="module-name">Programación de Cortes</div>
+      <p class="module-desc">Consulta el calendario de suspensiones programadas y mantenimientos en tu sector de la vereda Rincón Santo.</p>
+      <div class="module-cta">Ver calendario →</div>
+    </a>
+    <a href="#" class="module-card puntos reveal" style="transition-delay:0.36s">
+      <div class="module-icon-wrap">📍</div>
+      <div class="module-name">Puntos de Pago</div>
+      <p class="module-desc">Encuentra los puntos de pago autorizados más cercanos a ti si prefieres realizar tu pago de forma presencial.</p>
+      <div class="module-cta">Ver puntos →</div>
+    </a>
+    <a href="#" class="module-card pqrs reveal" style="transition-delay:0.45s">
+      <div class="module-icon-wrap">📢</div>
+      <div class="module-name">PQRS</div>
+      <p class="module-desc">Radica tus Peticiones, Quejas, Reclamos y Sugerencias. Trabajamos para mejorar el servicio de la comunidad.</p>
+      <div class="module-cta">Radicar →</div>
+    </a>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- ── SOBRE EL PROYECTO ── -->
+<section id="proyecto">
+  <div class="reveal">
+    <div class="section-tag">01 · Sobre el Proyecto</div>
+    <h2 class="section-title">Desarrollo de un sistema digital para la gestión de los servicios del agua en el acueducto de la vereda Rincón Santo, zona rural del municipio del Guamo, Tolima. <br/>
+    <p class="section-body">
+      Esta solución permite optimizar la gestión operativa, reducir errores en la facturación y minimizar retrasos derivados de los métodos manuales, mejorando la eficiencia y el control del servicio.
+    </p>
+  </div>
+  <div class="feature-grid">
+    <div class="feature-card reveal">
+      <div class="card-icon">👤</div>
+      <div class="card-title">Gestión de Usuarios</div>
+      <p class="card-text">Registro y administración digital de todos los usuarios activos, con acceso a información actualizada en tiempo real.</p>
+    </div>
+    <div class="feature-card reveal" style="transition-delay:0.1s">
+      <div class="card-icon">🧾</div>
+      <div class="card-title">Facturación Automática</div>
+      <p class="card-text">Generación automática de facturas, registro de pagos y control de morosidad sin intervención manual.</p>
+    </div>
+    <div class="feature-card reveal" style="transition-delay:0.2s">
+      <div class="card-icon">📊</div>
+      <div class="card-title">Reportes Administrativos</div>
+      <p class="card-text">Informes gerenciales y consulta de estado de cuenta que facilitan la toma de decisiones de la Junta Administradora.</p>
+    </div>
+  </div>
+  <div class="reveal" style="margin-top:4rem">
+    <p class="section-tag">Stack Tecnológico</p>
+    <div class="tech-row">
+      <div class="tech-badge">Flask · Python</div>
+      <div class="tech-badge">HTML5</div>
+      <div class="tech-badge">CSS3</div>
+      <div class="tech-badge">JavaScript</div>
+      <div class="tech-badge">MySQL</div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+
+
+
+<!-- ── MISIÓN & VISIÓN ── -->
+<section>
+  <div class="reveal">
+    <div class="section-tag">02 · Misión & Visión</div>
+    <h2 class="section-title">Nuestro propósito<br/><span>y horizonte</span></h2>
+  </div>
+  <div class="mv-grid">
+    <div class="mv-card mision reveal">
+      <div class="mv-icon">🎯</div>
+      <div class="mv-title">Misión</div>
+      <p class="mv-text">
+        Brindar una solución tecnológica que permita optimizar la administración y facturación 
+        del acueducto de la vereda Rincón Santo mediante la digitalización de procesos, 
+        garantizando eficiencia, transparencia y acceso oportuno a la información para la comunidad.
+      </p>
+    </div>
+    <div class="mv-card vision reveal" style="transition-delay:0.12s">
+      <div class="mv-icon">🚀</div>
+      <div class="mv-title">Visión</div>
+      <p class="mv-text">
+        Convertirse en un modelo de sistema de gestión para acueductos rurales que contribuya 
+        a la modernización de los servicios públicos comunitarios y pueda ser replicado 
+        en otras comunidades rurales del país.
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ── OBJETIVOS ── -->
+<section id="objetivos">
+  <div class="reveal">
+    <div class="section-tag">03 · Nuestros Objetivos </div>
+    <h2 class="section-title">General <br/><span>y Especificos</span></h2>
+  </div>
+  <div class="reveal">
+  <div class="obj-general reveal" style="margin: 2rem 0; padding: 1.5rem 2rem; border-left: 4px solid var(--emerald); background: rgba(0,200,150,0.05); border-radius: 0 12px 12px 0;">
+  <div style="font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--emerald); margin-bottom: 0.5rem;">Objetivo General</div>
+  <p style="color: var(--text-main); font-size: 1rem; line-height: 1.7; margin: 0;">
+    Desarrollar un sistema digital para optimizar la gestión de los servicios del agua en el acueducto de la vereda Rincón Santo, zona rural del municipio de Guamo, Tolima, mediante la automatización de los procesos de administración, facturación y control de usuarios.
+  </p>
+</div>
+  <ul class="obj-list">
+    <li class="obj-item reveal">
+      <div class="obj-num">01</div>
+      <div class="obj-text"><strong>Analizar</strong> los procesos actuales de facturación, cobro y gestión de usuarios para diseñar una interfaz sencilla y fácil de usar para la comunidad.</div>
+    </li>
+    <li class="obj-item reveal" style="transition-delay:0.1s">
+      <div class="obj-num">02</div>
+      <div class="obj-text"><strong>Diseñar</strong> el sistema y el modelo de base de datos para integrar los módulos de facturación, pagos y usuarios.</div>
+    </li>
+    <li class="obj-item reveal" style="transition-delay:0.2s">
+      <div class="obj-num">03</div>
+      <div class="obj-text"><strong>Desarrollar</strong> el aplicativo web implementando las funcionalidades necesarias para automatizar la facturación y la gestión administrativa.</div>
+    </li>
+    <li class="obj-item reveal" style="transition-delay:0.3s">
+      <div class="obj-num">04</div>
+      <div class="obj-text"><strong>Implementar</strong> el funcionamiento y rendimiento del sistema para asegurar que cumpla con los requerimientos establecidos y las expectativas de los usuarios.</div>
+    </li>
+  </ul>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ── EQUIPO ── -->
+<section id="equipo">
+  <div class="reveal">
+    <div class="section-tag">04 · Equipo de Desarrollo</div>
+    <h2 class="section-title">Las personas<br/><span>detrás del sistema</span></h2>
+    <p class="section-body">
+      Estudiantes de Ingeniería de Sistemas del ITFIP, comprometidos con la 
+      transformación digital del sector rural del Tolima.
+    </p>
+  </div>
+  <div class="team-grid">
+    <div class="team-card reveal">
+      <div class="avatar">CL</div>
+      <div class="team-info">
+        <div class="name">Carlos Santiago Leal Rodríguez</div>
+        <div class="role">Programador Principal · Joven Investigador</div>
+        <div class="email">cleal15@itfip.edu.co · 312 486 9615</div>
+      </div>
+    </div>
+    <div class="team-card reveal" style="transition-delay:0.15s">
+      <div class="avatar" style="background:linear-gradient(135deg,var(--emerald),var(--gold))">FD</div>
+      <div class="team-info">
+        <div class="name">Fernanda Díaz Olivar</div>
+        <div class="role">Analista & Diseñadora BD · Joven Investigadora</div>
+        <div class="email">fdiaz70@itfip.edu.co · 311 278 3464</div>
+      </div>
+    </div>
+  </div>
+  <div class="reveal" style="margin-top:2rem;padding:1.8rem 2rem;background:rgba(255,255,255,0.02);border:1px solid rgba(126,206,244,0.1);border-radius:16px;display:flex;align-items:center;gap:1.5rem;">
+    <div style="font-size:2rem">🏛️</div>
+    <div>
+      <div style="font-weight:600;margin-bottom:0.3rem">Instituto Tolimense de Formación Técnica Profesional (ITFIP)</div>
+      <div style="font-size:0.88rem;color:var(--text-dim)">Facultad de Ingeniería y Ciencias Agroindustriales · Programa: Ingeniería de Sistemas</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── TIPOGRAFÍA ── -->
+<section>
+  <div class="reveal">
+    <div class="section-tag">Identidad Visual · Tipografía</div>
+    <h2 class="section-title">Fuentes del <span>sistema</span></h2>
+    <p style="color:var(--text-dim);font-size:0.92rem;line-height:1.7;max-width:600px;margin-bottom:3.5rem;">
+      Se escogieron dos tipografías complementarias: una para dar jerarquía y elegancia a los títulos, y otra para garantizar máxima legibilidad en textos y formularios.
+    </p>
+  </div>
+ 
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+ 
+    <!-- Playfair Display -->
+    <div class="reveal" style="border-radius:20px;border:1px solid rgba(126,206,244,0.15);background:rgba(255,255,255,0.02);overflow:hidden;">
+      <div style="padding:2.5rem 2.5rem 1.5rem;">
+        <div style="font-size:0.7rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--emerald);margin-bottom:1.2rem;">Tipografía Principal · Títulos</div>
+        <div style="font-family:'Playfair Display',serif;font-size:clamp(2.5rem,5vw,4.5rem);font-weight:900;line-height:1;letter-spacing:-2px;margin-bottom:1.5rem;">Aa</div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;margin-bottom:0.3rem;">Playfair Display</div>
+      </div>
+      <div style="background:rgba(0,200,150,0.05);border-top:1px solid rgba(0,200,150,0.12);padding:1rem 2.5rem;">
+        <span style="font-size:0.75rem;color:var(--text-dim);">🔤 Hero · Títulos · Logo · Nombres</span>
+      </div>
+    </div>
+ 
+    <!-- DM Sans -->
+    <div class="reveal" style="border-radius:20px;border:1px solid rgba(126,206,244,0.15);background:rgba(255,255,255,0.02);overflow:hidden;transition-delay:0.12s">
+      <div style="padding:2.5rem 2.5rem 1.5rem;">
+        <div style="font-size:0.7rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--water-foam);margin-bottom:1.2rem;">Tipografía Secundaria · Cuerpo</div>
+        <div style="font-family:'DM Sans',sans-serif;font-size:clamp(2.5rem,5vw,4.5rem);font-weight:300;line-height:1;letter-spacing:-2px;margin-bottom:1.5rem;">Aa</div>
+        <div style="font-family:'DM Sans',sans-serif;font-size:1.1rem;font-weight:500;margin-bottom:0.3rem;">DM Sans</div>
+      </div>
+      <div style="background:rgba(26,143,209,0.05);border-top:1px solid rgba(126,206,244,0.12);padding:1rem 2.5rem;">
+        <span style="font-size:0.75rem;color:var(--text-dim);">🔤 Párrafos · Navegación · Botones · Formularios</span>
+      </div>
+    </div>
+ 
+  </div>
+ 
+  <!-- Escala tipográfica -->
+  <div class="reveal" style="margin-top:2rem;padding:2rem 2.5rem;border-radius:20px;border:1px solid rgba(126,206,244,0.12);background:rgba(255,255,255,0.02);">
+    <div style="font-size:0.7rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-dim);margin-bottom:1.8rem;">Escala de tamaños en uso</div>
+    <div style="display:flex;flex-direction:column;gap:1.2rem;">
+      <div style="display:flex;align-items:baseline;gap:1.5rem;border-bottom:1px solid rgba(126,206,244,0.07);padding-bottom:1rem;">
+        <span style="font-size:0.72rem;color:var(--text-dim);min-width:90px;font-family:monospace;">6.5rem · 900</span>
+        <span style="font-family:'Playfair Display',serif;font-size:clamp(1.4rem,3vw,2.8rem);font-weight:900;letter-spacing:-1px;line-height:1;">Hero Title</span>
+      </div>
+      <div style="display:flex;align-items:baseline;gap:1.5rem;border-bottom:1px solid rgba(126,206,244,0.07);padding-bottom:1rem;">
+        <span style="font-size:0.72rem;color:var(--text-dim);min-width:90px;font-family:monospace;">3.5rem · 900</span>
+        <span style="font-family:'Playfair Display',serif;font-size:clamp(1.2rem,2.5vw,2rem);font-weight:900;letter-spacing:-1px;">Título de Sección</span>
+      </div>
+      <div style="display:flex;align-items:baseline;gap:1.5rem;border-bottom:1px solid rgba(126,206,244,0.07);padding-bottom:1rem;">
+        <span style="font-size:0.72rem;color:var(--text-dim);min-width:90px;font-family:monospace;">1.15rem · 700</span>
+        <span style="font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;">Título de Tarjeta</span>
+      </div>
+      <div style="display:flex;align-items:baseline;gap:1.5rem;border-bottom:1px solid rgba(126,206,244,0.07);padding-bottom:1rem;">
+        <span style="font-size:0.72rem;color:var(--text-dim);min-width:90px;font-family:monospace;">1.08rem · 400</span>
+        <span style="font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:400;color:var(--text-dim);">Texto de cuerpo y descripciones del sistema</span>
+      </div>
+      <div style="display:flex;align-items:baseline;gap:1.5rem;">
+        <span style="font-size:0.72rem;color:var(--text-dim);min-width:90px;font-family:monospace;">0.75rem · 600</span>
+        <span style="font-family:'DM Sans',sans-serif;font-size:0.75rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--emerald);">Etiquetas y tags de sección</span>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<div class="section-divider"></div>
+ 
+ <!-- ── PALETA DE COLORES ── -->
+<section>
+  <div class="reveal">
+    <div class="section-tag">Identidad Visual · Paleta de Colores</div>
+    <h2 class="section-title">Colores del <span>sistema</span></h2>
+    <p class="section-body" style="color:var(--text-dim);">
+      La paleta fue inspirada en el agua — recurso central del proyecto — combinando azules profundos que transmiten confianza y transparencia, con acentos esmeralda y dorado que evocan naturaleza y comunidad.
+    </p>
+  </div>
+ 
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.2rem;margin-top:3rem;">
+ 
+    <!-- Agua Profunda -->
+    <div class="reveal" style="border-radius:16px;overflow:hidden;border:1px solid rgba(126,206,244,0.15);">
+      <div style="height:90px;background:#0a2540;display:flex;align-items:flex-end;padding:0.8rem 1rem;">
+        <span style="font-size:0.7rem;font-weight:600;letter-spacing:0.08em;color:rgba(126,206,244,0.6);text-transform:uppercase;">Principal</span>
+      </div>
+      <div style="background:rgba(255,255,255,0.03);padding:1rem;">
+        <div style="font-weight:600;font-size:0.9rem;margin-bottom:0.2rem;">Agua Profunda</div>
+        <div style="font-size:0.78rem;color:var(--text-dim);font-family:monospace;">#0A2540</div>
+        <div style="font-size:0.75rem;color:var(--text-dim);margin-top:0.3rem;">Fondo · Navbar · Base</div>
+      </div>
+    </div>
+ 
+    <!-- Agua Media -->
+    <div class="reveal" style="border-radius:16px;overflow:hidden;border:1px solid rgba(126,206,244,0.15);transition-delay:0.07s">
+      <div style="height:90px;background:#0d4f7c;display:flex;align-items:flex-end;padding:0.8rem 1rem;">
+        <span style="font-size:0.7rem;font-weight:600;letter-spacing:0.08em;color:rgba(126,206,244,0.6);text-transform:uppercase;">Secundario</span>
+      </div>
+      <div style="background:rgba(255,255,255,0.03);padding:1rem;">
+        <div style="font-weight:600;font-size:0.9rem;margin-bottom:0.2rem;">Agua Media</div>
+        <div style="font-size:0.78rem;color:var(--text-dim);font-family:monospace;">#0D4F7C</div>
+        <div style="font-size:0.75rem;color:var(--text-dim);margin-top:0.3rem;">Overlay · Login · Formularios</div>
+      </div>
+    </div>
+ 
+    <!-- Azul Brillante -->
+    <div class="reveal" style="border-radius:16px;overflow:hidden;border:1px solid rgba(126,206,244,0.15);transition-delay:0.14s">
+      <div style="height:90px;background:#1a8fd1;display:flex;align-items:flex-end;padding:0.8rem 1rem;">
+        <span style="font-size:0.7rem;font-weight:600;letter-spacing:0.08em;color:rgba(255,255,255,0.7);text-transform:uppercase;">Acento</span>
+      </div>
+      <div style="background:rgba(255,255,255,0.03);padding:1rem;">
+        <div style="font-weight:600;font-size:0.9rem;margin-bottom:0.2rem;">Azul Brillante</div>
+        <div style="font-size:0.78rem;color:var(--text-dim);font-family:monospace;">#1A8FD1</div>
+        <div style="font-size:0.75rem;color:var(--text-dim);margin-top:0.3rem;">Botones · Links · Gradientes</div>
+      </div>
+    </div>
+ 
+    <!-- Espuma de Agua -->
+    <div class="reveal" style="border-radius:16px;overflow:hidden;border:1px solid rgba(126,206,244,0.15);transition-delay:0.21s">
+      <div style="height:90px;background:#7ecef4;display:flex;align-items:flex-end;padding:0.8rem 1rem;">
+        <span style="font-size:0.7rem;font-weight:600;letter-spacing:0.08em;color:#0a2540;text-transform:uppercase;">Claro</span>
+      </div>
+      <div style="background:rgba(255,255,255,0.03);padding:1rem;">
+        <div style="font-weight:600;font-size:0.9rem;margin-bottom:0.2rem;">Espuma de Agua</div>
+        <div style="font-size:0.78rem;color:var(--text-dim);font-family:monospace;">#7ECEF4</div>
+        <div style="font-size:0.75rem;color:var(--text-dim);margin-top:0.3rem;">Textos · Bordes · Nav hover</div>
+      </div>
+    </div>
+ 
+    <!-- Esmeralda -->
+    <div class="reveal" style="border-radius:16px;overflow:hidden;border:1px solid rgba(126,206,244,0.15);transition-delay:0.28s">
+      <div style="height:90px;background:#00c896;display:flex;align-items:flex-end;padding:0.8rem 1rem;">
+        <span style="font-size:0.7rem;font-weight:600;letter-spacing:0.08em;color:#0a2540;text-transform:uppercase;">Naturaleza</span>
+      </div>
+      <div style="background:rgba(255,255,255,0.03);padding:1rem;">
+        <div style="font-weight:600;font-size:0.9rem;margin-bottom:0.2rem;">Esmeralda</div>
+        <div style="font-size:0.78rem;color:var(--text-dim);font-family:monospace;">#00C896</div>
+        <div style="font-size:0.75rem;color:var(--text-dim);margin-top:0.3rem;">Tags · Misión · Éxito</div>
+      </div>
+    </div>
+ 
+    <!-- Dorado -->
+    <div class="reveal" style="border-radius:16px;overflow:hidden;border:1px solid rgba(126,206,244,0.15);transition-delay:0.35s">
+      <div style="height:90px;background:#f5c518;display:flex;align-items:flex-end;padding:0.8rem 1rem;">
+        <span style="font-size:0.7rem;font-weight:600;letter-spacing:0.08em;color:#0a2540;text-transform:uppercase;">Comunidad</span>
+      </div>
+      <div style="background:rgba(255,255,255,0.03);padding:1rem;">
+        <div style="font-weight:600;font-size:0.9rem;margin-bottom:0.2rem;">Dorado</div>
+        <div style="font-size:0.78rem;color:var(--text-dim);font-family:monospace;">#F5C518</div>
+        <div style="font-size:0.75rem;color:var(--text-dim);margin-top:0.3rem;">Énfasis · Avatares · Detalles</div>
+      </div>
+    </div>
+ 
+  </div>
+ 
+  <!-- Barra combinada -->
+  <div class="reveal" style="margin-top:2.5rem;">
+    <div style="border-radius:100px;overflow:hidden;height:14px;display:flex;">
+      <div style="flex:2;background:#0a2540;"></div>
+      <div style="flex:1.5;background:#0d4f7c;"></div>
+      <div style="flex:2;background:#1a8fd1;"></div>
+      <div style="flex:1.5;background:#7ecef4;"></div>
+      <div style="flex:1.5;background:#00c896;"></div>
+      <div style="flex:1;background:#f5c518;"></div>
+    </div>
+    <p style="font-size:0.75rem;color:var(--text-dim);margin-top:0.6rem;text-align:center;letter-spacing:0.05em;">Proporción visual de la paleta en el sistema</p>
+  </div>
+</section>
+ 
+<div class="section-divider"></div>
+
+
+
+<!-- ── CTA ── -->
+<div class="cta-section">
+  <div class="cta-glow"></div>
+  <div class="cta-inner reveal">
+    <h2 class="cta-title">
+      Control total de tu servicio de agua,<br/>
+    <p class="cta-subtitle">
+      La transformación digital del acueducto de Rincón Santo es un compromiso 
+      con el bienestar, la eficiencia y la transparencia para toda la comunidad.
+    </p>
+    <a href="#modulos" class="btn-primary">Acceder a los Servicios</a>
+  </div>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-brand">💧 Acueducto Vereda Rincón Santo · Guamo, Tolima</div>
+  <div class="footer-info">
+    © 2026 Acueducto Rincón Santo. Todos los derechos reservados.<br/>
+    Sistema digital de gestión y facturación 
+  </div>
+</footer>
+
+<script src="../static/js/script.js"></script>
+</body>
+</html>

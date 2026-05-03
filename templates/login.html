@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AquaRincón · Acceso</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+<body>
+
+<div class="container" id="container">
+
+  <!-- ── REGISTRO ── -->
+  <div class="form-container sign-up-container">
+    <form action="/register" method="POST">
+      <div class="form-logo">💧 AquaRincón</div>
+      <h1>Crear cuenta</h1>
+      <p class="form-sub">Regístrate para acceder al sistema</p>
+      <label class="field-label">Nombre completo</label>
+      <input type="text" name="nombre" placeholder="Usuario" required/>
+      <label class="field-label">Correo electrónico</label>
+      <input type="email" name="email" placeholder="usuario@correo.com" required/>
+      <label class="field-label">Contraseña</label>
+      <input type="password" name="password" placeholder="••••••••" required/>
+      <button type="submit">Crear cuenta</button>
+    </form>
+  </div>
+
+  <!-- ── LOGIN ── -->
+  <div class="form-container sign-in-container">
+    <form action="/login" method="POST">
+      <div class="form-logo">💧 AquaRincón</div>
+      <h1>Bienvenido</h1>
+      <p class="form-sub">Ingresa tus datos para continuar</p>
+      <label class="field-label">Correo electrónico</label>
+      <input type="email" name="email" placeholder="usuario@correo.com" required/>
+      <label class="field-label">Contraseña</label>
+      <input type="password" name="password" placeholder="••••••••" required/>
+      <a href="#" class="forgot">¿Olvidaste tu contraseña?</a>
+      <button type="submit">Ingresar al sistema</button>
+    </form>
+  </div>
+
+  <!-- ── OVERLAY ── -->
+  <div class="overlay-container">
+    <div class="overlay">
+
+      <div class="overlay-panel overlay-left">
+        <div class="overlay-drop"></div>
+        <h1>¡Bienvenido<br/>de vuelta!</h1>
+        <p>Ingresa con tu cuenta para gestionar el servicio de agua de Rincón Santo.</p>
+        <button class="ghost" id="signIn">Iniciar sesión</button>
+      </div>
+
+      <div class="overlay-panel overlay-right">
+        <div class="overlay-drop"></div>
+        <h1>Hola,<br/>Querido Usuario</h1>
+        <p>Crea tu cuenta y accede a todos los servicios del Acueducto Vereda Rincón Santo.</p>
+        <button class="ghost" id="signUp">Registrarse</button>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+ <a href="{{ url_for('index') }}" class="btn-home">← Volver al inicio</a>
+
+<script src="{{ url_for('static', filename='js/login.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asistente IA · AquaRincón</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/IA.css') }}" />
+</head>
+<body>
+  <canvas id="iaWaterCanvas"></canvas>
+  <div class="drop-container" id="dropContainer"></div>
+
+  <nav class="ia-nav">
+    <a href="{{ url_for('index') }}" class="nav-logo">AquaRincón</a>
+    <div class="nav-actions">
+      <a href="{{ url_for('index') }}#modulos">Servicios</a>
+      <a href="{{ url_for('login') }}" class="nav-btn">Ingresar</a>
+    </div>
+  </nav>
+
+  <main class="ia-shell">
+    <aside class="assistant-panel">
+      <div class="panel-tag">IA local · GPT4All</div>
+      <h1>Asistente inteligente del acueducto</h1>
+      <p>
+        Haz consultas sobre facturación, pagos, reportes de daños, PQRS y orientación general del sistema.
+      </p>
+
+      <div class="status-card">
+        <span class="status-dot"></span>
+        <div>
+          <strong>Modelo local</strong>
+          <small>Las respuestas se generan desde el servidor del proyecto.</small>
+        </div>
+      </div>
+
+      <div class="quick-list">
+        <button type="button" onclick="insertarPregunta('¿Cómo consulto mi factura?')">Mi factura</button>
+        <button type="button" onclick="insertarPregunta('¿Cómo realizo un pago?')">Pagos</button>
+        <button type="button" onclick="insertarPregunta('¿Cómo reporto un daño en la tubería?')">Reportar daño</button>
+        <button type="button" onclick="insertarPregunta('¿Qué es una PQRS y cómo la radico?')">PQRS</button>
+      </div>
+
+      <button class="clear-btn" type="button" onclick="limpiarChat()">Nueva conversación</button>
+    </aside>
+
+    <section class="chat-card" aria-label="Chat con asistente IA">
+      <header class="chat-header">
+        <div>
+          <div class="chat-kicker">AcueBot</div>
+          <h2>Atención en línea</h2>
+        </div>
+        <span id="msg-count">0 mensajes</span>
+      </header>
+
+      <div class="chat-body" id="chat-body">
+        <div class="msg-row bot-row" id="welcome-msg">
+          <div class="avatar bot-avatar">IA</div>
+          <div class="msg-bubble bot-bubble">
+            <p>Hola, soy el asistente del Acueducto Vereda Rincón Santo.</p>
+            <p>Puedo orientarte con facturas, pagos, reportes de daños y solicitudes. ¿En qué te ayudo hoy?</p>
+            <span class="msg-time">ahora</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="typing-indicator" id="typing" hidden>
+        <div class="avatar bot-avatar">IA</div>
+        <div class="typing-dots"><span></span><span></span><span></span></div>
+      </div>
+
+      <form class="chat-input-area" onsubmit="enviarMensaje(event)">
+        <div class="input-wrapper">
+          <textarea
+            id="mensaje"
+            placeholder="Escribe tu consulta aquí..."
+            rows="1"
+            onkeydown="handleKey(event)"
+            oninput="autoResize(this)"
+          ></textarea>
+          <button class="send-btn" type="submit" id="send-btn" title="Enviar consulta" aria-label="Enviar consulta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </div>
+        <p class="input-hint">Enter para enviar · Shift + Enter para nueva línea</p>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    let msgCount = 0;
+
+    function horaActual() {
+      return new Date().toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function actualizarContador() {
+      document.getElementById('msg-count').textContent = `${msgCount} mensaje${msgCount !== 1 ? 's' : ''}`;
+    }
+
+    function autoResize(el) {
+      el.style.height = 'auto';
+      el.style.height = Math.min(el.scrollHeight, 140) + 'px';
+    }
+
+    function handleKey(event) {
+      if (event.key === 'Enter' && !event.shiftKey) {
+        event.preventDefault();
+        enviarMensaje();
+      }
+    }
+
+    function insertarPregunta(texto) {
+      const input = document.getElementById('mensaje');
+      input.value = texto;
+      autoResize(input);
+      input.focus();
+    }
+
+    function scrollAbajo() {
+      const body = document.getElementById('chat-body');
+      body.scrollTo({ top: body.scrollHeight, behavior: 'smooth' });
+    }
+
+    function agregarMensaje(texto, tipo) {
+      const body = document.getElementById('chat-body');
+      const row = document.createElement('div');
+      row.className = `msg-row ${tipo === 'user' ? 'user-row' : 'bot-row'} nueva`;
+
+      const avatar = document.createElement('div');
+      avatar.className = `avatar ${tipo === 'user' ? 'user-avatar' : 'bot-avatar'}`;
+      avatar.textContent = tipo === 'user' ? 'Tú' : 'IA';
+
+      const bubble = document.createElement('div');
+      bubble.className = `msg-bubble ${tipo === 'user' ? 'user-bubble' : 'bot-bubble'}`;
+
+      const p = document.createElement('p');
+      p.textContent = texto;
+      p.innerHTML = p.innerHTML.replace(/\n/g, '<br>');
+      bubble.appendChild(p);
+
+      const time = document.createElement('span');
+      time.className = 'msg-time';
+      time.textContent = horaActual();
+      bubble.appendChild(time);
+
+      row.appendChild(avatar);
+      row.appendChild(bubble);
+      body.appendChild(row);
+      msgCount++;
+      actualizarContador();
+      scrollAbajo();
+
+      setTimeout(() => row.classList.remove('nueva'), 10);
+    }
+
+    function mostrarError(msg) {
+      const body = document.getElementById('chat-body');
+      const div = document.createElement('div');
+      div.className = 'error-msg';
+      div.textContent = msg;
+      body.appendChild(div);
+      scrollAbajo();
+    }
+
+    async function enviarMensaje(event) {
+      if (event) event.preventDefault();
+
+      const input = document.getElementById('mensaje');
+      const mensaje = input.value.trim();
+      if (!mensaje) return;
+
+      const sendBtn = document.getElementById('send-btn');
+      const typing = document.getElementById('typing');
+      sendBtn.disabled = true;
+      input.value = '';
+      input.style.height = 'auto';
+
+      agregarMensaje(mensaje, 'user');
+      typing.hidden = false;
+      scrollAbajo();
+
+      try {
+        const res = await fetch('/api/ia', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ mensaje })
+        });
+
+        const data = await res.json();
+        typing.hidden = true;
+
+        if (!res.ok || data.error) {
+          mostrarError(data.respuesta || 'No se pudo procesar la consulta.');
+        } else {
+          agregarMensaje(data.respuesta, 'bot');
+        }
+      } catch (err) {
+        typing.hidden = true;
+        mostrarError('No se pudo conectar con el servidor.');
+      }
+
+      sendBtn.disabled = false;
+      input.focus();
+    }
+
+    async function limpiarChat() {
+      await fetch('/api/ia/limpiar', { method: 'POST' });
+      document.querySelectorAll('#chat-body .msg-row:not(#welcome-msg), #chat-body .error-msg').forEach(el => el.remove());
+      msgCount = 0;
+      actualizarContador();
+    }
+
+    const canvas = document.getElementById('iaWaterCanvas');
+    const ctx = canvas.getContext('2d');
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    const waves = [
+      { y: 0.72, amp: 38, freq: 0.008, speed: 0.015, phase: 0, opacity: 0.08 },
+      { y: 0.84, amp: 26, freq: 0.013, speed: 0.02, phase: 2, opacity: 0.06 }
+    ];
+    let tick = 0;
+
+    function drawWater() {
+      tick++;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+      grad.addColorStop(0, '#0a2540');
+      grad.addColorStop(0.62, '#0d3558');
+      grad.addColorStop(1, '#061828');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      waves.forEach(w => {
+        ctx.beginPath();
+        ctx.moveTo(0, canvas.height);
+        for (let x = 0; x <= canvas.width; x += 4) {
+          const y = canvas.height * w.y + Math.sin(x * w.freq + w.phase + tick * w.speed) * w.amp;
+          ctx.lineTo(x, y);
+        }
+        ctx.lineTo(canvas.width, canvas.height);
+        ctx.closePath();
+        ctx.fillStyle = `rgba(126, 206, 244, ${w.opacity})`;
+        ctx.fill();
+      });
+
+      requestAnimationFrame(drawWater);
+    }
+    drawWater();
+  </script>
+</body>
+</html>
